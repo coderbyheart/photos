@@ -12,8 +12,8 @@
   },
   "dependencies": {
     "date-fns": "4.4.0",
-    "mapbox-gl": "3.30.0",
-    "preact": "10.29.8",
+    "mapbox-gl": "3.32.0",
+    "preact": "11.0.0",
     "preact-iso": "2.12.2",
     "remark-frontmatter": "5.0.0",
     "styled-components": "6.5.3"
@@ -23,7 +23,7 @@
     "npm": ">=12.0.2 <13"
   },
   "devDependencies": {
-    "@aws-sdk/client-s3": "3.1127.0",
+    "@aws-sdk/client-s3": "3.1147.0",
     "@nordicsemiconductor/asset-tracker-cloud-code-style": "13.1.16",
     "@nordicsemiconductor/eslint-config-asset-tracker-cloud-typescript": "17.0.0",
     "@nordicsemiconductor/from-env": "3.0.1",
@@ -31,13 +31,12 @@
     "@testing-library/preact": "3.2.4",
     "@types/styled-components": "5.1.36",
     "bottleneck": "2.19.5",
-    "chai": "6.2.2",
+    "chai": "6.3.0",
     "check-node-version": "4.2.1",
-    "contentful-management": "12.16.0",
     "husky": "9.1.7",
-    "js-yaml": "5.4.1",
-    "lint-staged": "17.5.0",
-    "prettier": "3.9.6",
+    "js-yaml": "5.4.3",
+    "lint-staged": "17.6.0",
+    "prettier": "3.9.9",
     "rehype-format": "5.0.1",
     "rehype-stringify": "10.0.1",
     "remark": "15.0.1",
@@ -45,8 +44,7 @@
     "remark-html": "16.0.1",
     "remark-rehype": "11.1.2",
     "typescript": "7.0.2",
-    "vite": "8.2.2",
-    "wrangler": "4.129.0"
+    "vite": "8.3.3"
   },
   "lint-staged": {
     "*.{md,json,yaml,yml,js}": [

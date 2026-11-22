@@ -1,6 +1,6 @@
 ---
 title: Ferskingkurs Trondhjems Turistforening
-createdAt: '2021-05-08T22:00:00.000Z'
+createdAt: "2021-05-08T22:00:00.000Z"
 photos:
   - 20210508T085931-0c1b3484
   - 20210508T090421-9dd7529b

@@ -1,6 +1,6 @@
 ---
 title: Germany December 2022
-createdAt: '2022-01-11T23:00:00.000Z'
+createdAt: "2022-01-11T23:00:00.000Z"
 cover: 20211225T082322-2362eaed
 photos:
   - 20220102T100000-tsuMYF_EUBo

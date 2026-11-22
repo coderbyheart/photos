@@ -1,19 +1,19 @@
-import { Fragment } from 'preact'
-import { LocationProvider, Route, Router } from 'preact-iso'
-import { createGlobalStyle, ThemeProvider } from 'styled-components'
-import { Album } from './Album'
-import { AlbumGallery } from './AlbumGallery'
-import { Navigation } from './Navigation'
-import { Photos } from './Photos'
-import { PhotosByMonth } from './PhotosByMonth'
-import { PhotosByTag } from './PhotosByTag'
-import './reset.css'
-import { Tags } from './Tags'
-import { ScrollingProvider } from './useScroll'
+import { Fragment } from "preact"
+import { LocationProvider, Route, Router } from "preact-iso"
+import { createGlobalStyle, ThemeProvider } from "styled-components"
+import { Album } from "./Album"
+import { AlbumGallery } from "./AlbumGallery"
+import { Navigation } from "./Navigation"
+import { Photos } from "./Photos"
+import { PhotosByMonth } from "./PhotosByMonth"
+import { PhotosByTag } from "./PhotosByTag"
+import "./reset.css"
+import { Tags } from "./Tags"
+import { ScrollingProvider } from "./useScroll"
 
 const theme = {
-	mobileBreakpoint: '500px',
-	desktopBreakpoint: '1000px',
+  mobileBreakpoint: "500px",
+  desktopBreakpoint: "1000px",
 }
 
 const GlobalStyle = createGlobalStyle`
@@ -48,93 +48,77 @@ body {
 `
 
 const AlbumsPage = () => (
-	<Fragment>
-		<Navigation />
-		<AlbumGallery />
-	</Fragment>
+  <Fragment>
+    <Navigation />
+    <AlbumGallery />
+  </Fragment>
 )
 const PhotosPage = () => (
-	<Fragment>
-		<Navigation />
-		<Photos />
-	</Fragment>
+  <Fragment>
+    <Navigation />
+    <Photos />
+  </Fragment>
 )
-const SinglePhotoPage = ({ photoId }: { photoId: string }) => (
-	<Photos photoId={photoId} />
-)
+const SinglePhotoPage = ({ photoId }: { photoId: string }) => <Photos photoId={photoId} />
 const AlbumPage = ({ albumId }: { albumId: string }) => (
-	<Fragment>
-		<Navigation />
-		<Album albumId={albumId} />
-	</Fragment>
+  <Fragment>
+    <Navigation />
+    <Album albumId={albumId} />
+  </Fragment>
 )
 
 const MonthAlbumPage = ({
-	year,
-	month,
-	photoId,
+  year,
+  month,
+  photoId,
 }: {
-	year: string
-	month: string
-	photoId?: string
+  year: string
+  month: string
+  photoId?: string
 }) => (
-	<Fragment>
-		<Navigation />
-		<PhotosByMonth year={year} month={month} photoId={photoId} />
-	</Fragment>
+  <Fragment>
+    <Navigation />
+    <PhotosByMonth year={year} month={month} photoId={photoId} />
+  </Fragment>
 )
-const PhotoPage = ({
-	albumId,
-	photoId,
-}: {
-	albumId: string
-	photoId: string
-}) => <Album albumId={albumId} photoId={photoId} />
+const PhotoPage = ({ albumId, photoId }: { albumId: string; photoId: string }) => (
+  <Album albumId={albumId} photoId={photoId} />
+)
 
 const TagsPage = () => (
-	<Fragment>
-		<Navigation />
-		<Tags />
-	</Fragment>
+  <Fragment>
+    <Navigation />
+    <Tags />
+  </Fragment>
 )
 
-const TaggedPhotoPage = ({
-	tag,
-	photoId,
-}: {
-	tag: string
-	photoId?: string
-}) => (
-	<Fragment>
-		<Navigation />
-		<PhotosByTag tag={tag} photoId={photoId} />
-	</Fragment>
+const TaggedPhotoPage = ({ tag, photoId }: { tag: string; photoId?: string }) => (
+  <Fragment>
+    <Navigation />
+    <PhotosByTag tag={tag} photoId={photoId} />
+  </Fragment>
 )
 
 export const App = () => {
-	return (
-		<ThemeProvider theme={theme}>
-			<GlobalStyle />
-			<ScrollingProvider>
-				<LocationProvider>
-					<Router>
-						<Route path="/" component={AlbumsPage} />
-						<Route path="/photos" component={PhotosPage} />
-						<Route path="/photo/:photoId" component={SinglePhotoPage} />
-						<Route path="/album/:albumId" component={AlbumPage} />
-						<Route path="/takenAt/:year/:month" component={MonthAlbumPage} />
-						<Route
-							path="/takenAt/:year/:month/:photoId"
-							component={MonthAlbumPage}
-						/>
-						<Route path="/album/:albumId/photo/:photoId" component={PhotoPage} />
-						<Route path="/tag/:tag/:photoId" component={TaggedPhotoPage} />
-						<Route path="/tag/:tag" component={TaggedPhotoPage} />
-						<Route path="/tags" component={TagsPage} />
-					</Router>
-
-				</LocationProvider>
-			</ScrollingProvider>
-		</ThemeProvider>
-	)
+  return (
+    <ThemeProvider theme={theme}>
+      <GlobalStyle />
+      <ScrollingProvider>
+        <LocationProvider>
+          <Router>
+            <Route path="/" component={AlbumsPage} />
+            <Route path="/photos" component={PhotosPage} />
+            <Route path="/photo/:photoId" component={SinglePhotoPage} />
+            <Route path="/album/:albumId" component={AlbumPage} />
+            <Route path="/takenAt/:year/:month" component={MonthAlbumPage} />
+            <Route path="/takenAt/:year/:month/:photoId" component={MonthAlbumPage} />
+            <Route path="/album/:albumId/photo/:photoId" component={PhotoPage} />
+            <Route path="/tag/:tag/:photoId" component={TaggedPhotoPage} />
+            <Route path="/tag/:tag" component={TaggedPhotoPage} />
+            <Route path="/tags" component={TagsPage} />
+          </Router>
+        </LocationProvider>
+      </ScrollingProvider>
+    </ThemeProvider>
+  )
 }

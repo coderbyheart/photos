@@ -2,8 +2,8 @@
   "name": "@coderbyheart/photos",
   "version": "0.0.0-development",
   "description": "Website for my photos",
-  "author": "Markus Tacker <m@coderbyheart.com> | https://coderbyheart.com",
   "license": "MIT",
+  "author": "Markus Tacker <m@coderbyheart.com> | https://coderbyheart.com",
   "type": "module",
   "scripts": {
     "start": "node load-data.js && vite",
@@ -17,10 +17,6 @@
     "preact-iso": "2.12.2",
     "remark-frontmatter": "5.0.0",
     "styled-components": "6.6.0"
-  },
-  "engines": {
-    "node": ">=26.13.1 <27",
-    "npm": ">=12.2.3 <13"
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "3.1175.0",
@@ -36,7 +32,7 @@
     "husky": "9.1.7",
     "js-yaml": "5.5.0",
     "lint-staged": "17.6.2",
-    "prettier": "3.10.1",
+    "oxfmt": "0.79.0",
     "rehype-format": "5.0.1",
     "rehype-stringify": "10.0.1",
     "remark": "15.0.1",
@@ -48,8 +44,11 @@
   },
   "lint-staged": {
     "*.{md,json,yaml,yml,js}": [
-      "prettier --write"
+      "oxfmt --write"
     ]
   },
-  "prettier": "@nordicsemiconductor/asset-tracker-cloud-code-style/.prettierrc"
+  "engines": {
+    "node": ">=26.13.1 <27",
+    "npm": ">=12.2.3 <13"
+  }
 }

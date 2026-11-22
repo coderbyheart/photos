@@ -1,6 +1,6 @@
 ---
 title: Easter 2022
-createdAt: '2022-05-05T23:00:00.000Z'
+createdAt: "2022-05-05T23:00:00.000Z"
 cover: 20220417T122136-e885ef4c
 geo:
   lat: 50.07660077659169

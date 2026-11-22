@@ -1,16 +1,16 @@
 ---
 title: Firmenkontaktmesse Informatik HochschuleRheinMain 2013
-createdAt: '2013-05-17T16:01:31.000Z'
-cover: '8746987861'
+createdAt: "2013-05-17T16:01:31.000Z"
+cover: "8746987861"
 photos:
-  - '8746987861'
-  - '8746992957'
-  - '8746993177'
-  - '8748112174'
-  - '8746991169'
-  - '8747011501'
-  - '8747011453'
-  - '8748110632'
+  - "8746987861"
+  - "8746992957"
+  - "8746993177"
+  - "8748112174"
+  - "8746991169"
+  - "8747011501"
+  - "8747011453"
+  - "8748110632"
 ---
 
 Jedes Jahr findet bei uns am Fachbereich Medieninformatik ein Firmenkontakttag statt. Hier präsentieren sich etwa 20 Unternehmen aus der Region und werben dort für sich als Arbeitgeber.

@@ -1,6 +1,6 @@
 ---
 title: Rota Vicentina 2022
-createdAt: '2022-05-05T01:00:00.000Z'
+createdAt: "2022-05-05T01:00:00.000Z"
 cover: 20220420T081234-d60f98d4
 geo:
   lat: 37.72525490996517

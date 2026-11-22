@@ -1,6 +1,6 @@
 ---
 title: Nordic Rib Boat Safari
-createdAt: '2022-05-12T23:00:00.000Z'
+createdAt: "2022-05-12T23:00:00.000Z"
 cover: 20220512T161535-33d69cb2
 geo:
   lat: 63.58388891067117

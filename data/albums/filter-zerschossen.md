@@ -1,12 +1,12 @@
 ---
 title: Filter zerschossen
-createdAt: '2010-08-03T08:28:37.000Z'
-cover: '4853180258'
+createdAt: "2010-08-03T08:28:37.000Z"
+cover: "4853180258"
 photos:
-  - '4853098662'
-  - '4852481361'
-  - '4852483855'
-  - '4853180258'
+  - "4853098662"
+  - "4852481361"
+  - "4852483855"
+  - "4853180258"
 ---
 
 Als Fotograf nimmt man ja so manches Wagnis in Kauf, dass es aber auch manchmal um Leib und Leben geht zeigte die Runde Golf beim [Abenteuer-Minigolf in Waldkirch](http://www.stadt-waldkirch.de/servlet/PB/menu/1553043/index.html#Abenteuerminigolf).

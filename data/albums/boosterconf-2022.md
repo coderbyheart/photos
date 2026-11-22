@@ -1,6 +1,6 @@
 ---
 title: BoosterConf 2022
-createdAt: '2022-04-07T23:00:00.000Z'
+createdAt: "2022-04-07T23:00:00.000Z"
 cover: 20220323T085119-99889432
 photos:
   - 20220322T174515-2844763b

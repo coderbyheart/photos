@@ -1,6 +1,6 @@
 ---
 title: Wintercamping March 2022
-createdAt: '2022-04-07T23:00:00.000Z'
+createdAt: "2022-04-07T23:00:00.000Z"
 cover: 20220319T181208-333ac14f
 photos:
   - 20220319T095229-817262be

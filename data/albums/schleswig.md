@@ -1,6 +1,6 @@
 ---
 title: Exploring Schleswig Region
-createdAt: '2022-06-05T23:00:00.000Z'
+createdAt: "2022-06-05T23:00:00.000Z"
 cover: 20220606T171747-a96eb7a2
 geo:
   lat: 54.51165741319584

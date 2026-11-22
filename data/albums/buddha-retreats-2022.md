@@ -1,6 +1,6 @@
 ---
 title: Buddha Retreats 2022
-createdAt: '2022-05-04T20:00:00.000Z'
+createdAt: "2022-05-04T20:00:00.000Z"
 cover: 20220427T133741-5049e711
 geo:
   lat: 39.30351971327566

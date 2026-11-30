@@ -12,14 +12,14 @@
   },
   "dependencies": {
     "date-fns": "4.4.0",
-    "mapbox-gl": "3.35.2",
+    "mapbox-gl": "3.36.0",
     "preact": "11.2.0",
     "preact-iso": "2.12.2",
     "remark-frontmatter": "5.0.0",
-    "styled-components": "6.6.0"
+    "styled-components": "6.7.0"
   },
   "devDependencies": {
-    "@aws-sdk/client-s3": "3.1175.0",
+    "@aws-sdk/client-s3": "3.1181.0",
     "@nordicsemiconductor/asset-tracker-cloud-code-style": "13.1.16",
     "@nordicsemiconductor/eslint-config-asset-tracker-cloud-typescript": "17.0.0",
     "@nordicsemiconductor/from-env": "3.0.1",
@@ -31,8 +31,8 @@
     "check-node-version": "4.2.1",
     "husky": "9.1.7",
     "js-yaml": "5.5.0",
-    "lint-staged": "17.6.2",
-    "oxfmt": "0.79.0",
+    "lint-staged": "17.6.3",
+    "oxfmt": "0.81.0",
     "rehype-format": "5.0.1",
     "rehype-stringify": "10.0.1",
     "remark": "15.0.1",
@@ -40,7 +40,7 @@
     "remark-html": "16.0.1",
     "remark-rehype": "11.1.2",
     "typescript": "7.0.2",
-    "vite": "8.3.8"
+    "vite": "8.4.0"
   },
   "lint-staged": {
     "*.{md,json,yaml,yml,js}": [

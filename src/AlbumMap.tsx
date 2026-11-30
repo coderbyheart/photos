@@ -68,6 +68,22 @@ const MapSettings = styled.aside`
   gap: 0.5rem;
 `
 
+const ResetButton = styled.button`
+  margin-left: auto;
+  align-self: center;
+  font-size: 0.875rem;
+  padding: 0.2rem 0.6rem;
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  cursor: pointer;
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+`
+
 type MediaWithLocation = (Photo | Video) & {
   geo: { lat: number; lng: number }
 }
@@ -129,6 +145,18 @@ export const AlbumMap = ({ album }: { album: Album }) => {
   )
 }
 
+/** Center and zoom on the bounding box of all photo locations */
+const boundsOf = (media: MediaWithLocation[]): mapboxgl.LngLatBounds => {
+  const bounds = new mapboxgl.LngLatBounds()
+  for (const { geo } of media) bounds.extend([geo.lng, geo.lat])
+  return bounds
+}
+// Keep markers off the edges, and do not zoom in all the way on a single location
+const FIT_BOUNDS_OPTIONS = { padding: 50, maxZoom: 15 }
+
+/** The map view is remembered per album */
+const mapStateKey = (album: Album) => `map-state-${album.id}`
+
 const CIRCLES_LAYER_ID = "photo-circles"
 const VIDEO_CIRCLES_LAYER_ID = "video-circles"
 
@@ -163,22 +191,27 @@ const Map = ({
     if (mapRef.current === null) return
     console.debug(`[AlbumMap:Map]`, "creating map")
 
-    const storageKey = "map-state"
-    const saved = localStorage.getItem(storageKey)
-    const savedState = saved
-      ? (JSON.parse(saved) as { center: [number, number]; zoom: number })
-      : null
+    // Restore the previous view of this album, if any
+    const storageKey = mapStateKey(album)
+    let savedState: { center: [number, number]; zoom: number } | null = null
+    try {
+      const saved = sessionStorage.getItem(storageKey)
+      if (saved !== null) savedState = JSON.parse(saved)
+    } catch {
+      // ignore invalid or inaccessible saved state
+    }
 
     const map = new mapboxgl.Map({
       container: mapRef.current,
       style: "mapbox://styles/mapbox/streets-v11",
-      center: savedState?.center ?? album.geo ?? [10.394980097332425, 63.43050145201516],
-      zoom: savedState?.zoom ?? 6,
+      ...(savedState !== null
+        ? { center: savedState.center, zoom: savedState.zoom }
+        : { bounds: boundsOf(mediaWithLocation), fitBoundsOptions: FIT_BOUNDS_OPTIONS }),
     })
 
     map.on("moveend", () => {
       const center = map.getCenter()
-      localStorage.setItem(
+      sessionStorage.setItem(
         storageKey,
         JSON.stringify({
           center: [center.lng, center.lat],
@@ -363,6 +396,18 @@ const Map = ({
           />
           Show thumbnails
         </ToggleLabel>
+        <ResetButton
+          type="button"
+          disabled={mapInstance === undefined}
+          onClick={() => {
+            if (mapInstance === undefined) return
+            mapInstance.fitBounds(boundsOf(mediaWithLocation), FIT_BOUNDS_OPTIONS)
+            // Forget the saved view, so the next visit fits the photo locations again
+            mapInstance.once("moveend", () => sessionStorage.removeItem(mapStateKey(album)))
+          }}
+        >
+          Reset view
+        </ResetButton>
       </MapSettings>
       <MapContainer ref={mapRef}>
         {mapInstance !== undefined &&

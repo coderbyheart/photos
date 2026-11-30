@@ -25,7 +25,6 @@
     "@nordicsemiconductor/from-env": "3.0.1",
     "@preact/preset-vite": "2.10.6",
     "@testing-library/preact": "3.2.6",
-    "@types/styled-components": "5.1.36",
     "bottleneck": "2.19.5",
     "chai": "6.3.0",
     "check-node-version": "4.2.1",

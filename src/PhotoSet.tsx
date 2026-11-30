@@ -69,7 +69,7 @@ export const PhotoSet = ({
             // Preload next image
             fetch(`/data/photos/${getNextPhotoId(2)}.json`)
               .then((res) => res.json())
-              .then(({ url }) => fetch(sized(size, { url }), { mode: "no-cors" }))
+              .then((media) => fetch(sized(size, media), { mode: "no-cors" }))
               .catch(() => {
                 console.error(`Failed to load /data/photos/${getNextPhotoId(2)}.json!`)
               })

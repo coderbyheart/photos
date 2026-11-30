@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "preact/hooks"
 import styled from "styled-components"
 import "../node_modules/mapbox-gl/dist/mapbox-gl.css"
 import { thumb } from "./contentful"
+import { rotateStyle } from "./rotation"
 import { useLocation } from "preact-iso"
 
 mapboxgl.accessToken = import.meta.env.PUBLIC_MAPBOX_TOKEN
@@ -457,6 +458,7 @@ const MapMarker = ({
       <MapIcon
         style={{
           backgroundImage: backgroundImage ? `url(${backgroundImage})` : undefined,
+          ...rotateStyle(media),
         }}
       />
     </div>

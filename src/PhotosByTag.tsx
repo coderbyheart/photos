@@ -57,7 +57,7 @@ export const PhotosByTag = ({ photoId, tag }: { photoId?: string; tag: string })
             // Preload next image
             fetch(`/data/photos/${getNextPhotoId(2)}.json`)
               .then((res) => res.json())
-              .then(({ url }) => fetch(sized(size, { url }), { mode: "no-cors" }))
+              .then((media) => fetch(sized(size, media), { mode: "no-cors" }))
               .catch(() => {
                 console.error(`/data/photos/${getNextPhotoId(2)}.json`)
               })

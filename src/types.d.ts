@@ -29,6 +29,8 @@ type Media = {
     name: string
     url?: string
   }
+  /** Clockwise rotation in degrees to apply when displaying the photo */
+  rotate?: 90 | 180 | 270
   /** The albums this photo is part of */
   albums?: Array<{ id: string; title: string }>
 }

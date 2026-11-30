@@ -5,7 +5,9 @@ import styled from "styled-components"
 import { AlbumThumb, Gallery, VideoThumb } from "./AlbumGallery"
 import { AlbumMap } from "./AlbumMap"
 import { Photo, PhotoEl } from "./Photo"
+import { RotatedBackground } from "./RotatedBackground"
 import { cachedFetch } from "./cachedFetch"
+import { rotateStyle } from "./rotation"
 import { sized, thumb } from "./resized"
 import { useLocation } from "preact-iso"
 
@@ -16,13 +18,14 @@ const Header = styled.header`
   flex-direction: column;
   align-content: center;
   align-items: center;
-  background-size: cover;
-  background-position: 50% 50%;
-  min-height: 100vw;
+  /* The cover is a rotated background layer, which is sized relative to the header */
+  container-type: size;
+  overflow: hidden;
+  /* A definite height (not min-height), so the cover layer can be sized relative to it */
+  height: 100vw;
   width: 100%;
   @media (min-width: ${(props) => props.theme.mobileBreakpoint}) {
     height: 500px;
-    min-height: auto;
   }
   justify-content: center;
   text-align: center;
@@ -109,20 +112,21 @@ export const Album = ({ albumId, photoId }: { albumId: string; photoId?: string 
   ) : (
     <Fragment>
       {photoId === undefined && (
-        <Header
-          ref={el}
-          style={{
-            backgroundImage: cover
-              ? `url(${sized(
-                  {
-                    width: document.documentElement.clientWidth,
-                    height: document.documentElement.clientHeight,
-                  },
-                  cover,
-                )})`
-              : undefined,
-          }}
-        >
+        <Header ref={el}>
+          <RotatedBackground
+            rotate={cover?.rotate}
+            src={
+              cover
+                ? sized(
+                    {
+                      width: document.documentElement.clientWidth,
+                      height: document.documentElement.clientHeight,
+                    },
+                    cover,
+                  )
+                : undefined
+            }
+          />
           <Gradient />
           <DescriptionSection>
             <h1>{album.title}</h1>
@@ -323,6 +327,7 @@ export const PhotoThumb = ({ id, onClick }: { id: string; onClick: () => unknown
       ref={el}
       style={{
         backgroundImage: photo ? `url(${thumb(250, photo)})` : undefined,
+        ...rotateStyle(photo),
       }}
       onClick={(e: React.MouseEvent<HTMLDivElement>) => {
         if (e.ctrlKey) {
@@ -359,6 +364,7 @@ const WithThumbnail = ({
       <AlbumThumb
         style={{
           backgroundImage: `url(${url})`,
+          ...rotateStyle(photo),
         }}
         onClick={(e: React.MouseEvent<HTMLDivElement>) => {
           if (e.ctrlKey) {
@@ -380,6 +386,7 @@ const WithThumbnail = ({
           filter: "blur(20px)",
           width: "100%",
           aspectRatio: "1/1",
+          ...rotateStyle(photo),
         }}
       />
     </div>

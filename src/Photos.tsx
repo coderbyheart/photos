@@ -60,8 +60,8 @@ export const Photos = ({ photoId }: { photoId?: string }) => {
             // Preload next image
             fetch(`/data/photos/${getNextPhotoId(2)}.json`)
               .then((res) => res.json())
-              .then(({ url }) =>
-                fetch(sized(size, { url }), {
+              .then((media) =>
+                fetch(sized(size, media), {
                   mode: "no-cors",
                 }),
               )

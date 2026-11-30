@@ -2,6 +2,7 @@ import { format } from "date-fns"
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks"
 import styled from "styled-components"
 import { sized } from "./resized"
+import { rotateStyle } from "./rotation"
 import { useLocation } from "preact-iso"
 
 export const Gallery = styled.section`
@@ -49,6 +50,13 @@ const Info = styled.div`
   p {
     font-size: 14px;
   }
+`
+// The cover is a separate layer, so it can be rotated without rotating the text
+const CoverImage = styled.div`
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 50% 50%;
 `
 const StyledLink = styled.a`
   color: var(--text-color-light);
@@ -133,22 +141,24 @@ export const CoverThumbnail = ({
   return (
     <AlbumThumb
       ref={el}
-      style={{
-        backgroundImage:
-          cover && el.current !== null
-            ? `url(${sized(
-                {
-                  width: el.current?.clientWidth,
-                  height: el.current?.clientHeight,
-                },
-                cover,
-              )})`
-            : undefined,
-      }}
       onClick={() => {
         route(href)
       }}
     >
+      {cover && el.current !== null && (
+        <CoverImage
+          style={{
+            backgroundImage: `url(${sized(
+              {
+                width: el.current.clientWidth,
+                height: el.current.clientHeight,
+              },
+              cover,
+            )})`,
+            ...rotateStyle(cover),
+          }}
+        />
+      )}
       <StyledLink href={href}>
         <Info>
           <h2>{title}</h2>

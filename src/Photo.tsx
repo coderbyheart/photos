@@ -11,6 +11,7 @@ import { Download as DownloadIcon } from "./icons/Download"
 import { MapPin as MapIcon } from "./icons/MapPin"
 import { X as CloseIcon } from "./icons/X"
 import { sized } from "./resized"
+import { isQuarterTurn, rotateStyle } from "./rotation"
 import { monthURL, yearURL } from "./timeline"
 
 export const Dim = styled.div`
@@ -20,6 +21,8 @@ export const Dim = styled.div`
   width: 100%;
   justify-content: center;
   align-items: center;
+  /* A photo rotated by a quarter turn is laid out with swapped dimensions */
+  overflow: hidden;
 `
 const Fullscreen = styled.div`
   height: 100vh;
@@ -48,6 +51,25 @@ const Fullscreen = styled.div`
   }
   animation: fadeIn ease 0.5s;
 `
+/**
+ * For a photo rotated by a quarter turn, width and height are swapped,
+ * so that it fills the screen after it has been rotated.
+ */
+const QuarterTurnedFullscreen = styled(Fullscreen)`
+  flex-shrink: 0;
+  height: 100vw;
+  width: 100vh;
+  @media (min-width: ${(props) => props.theme.mobileBreakpoint}) {
+    height: calc(100vw - 3 * var(--grid-gap));
+    width: calc(100vh - 2 * var(--grid-gap));
+  }
+`
+
+const RotatedFullscreen = ({ photo, style }: { photo: Photo; style: Record<string, string> }) => {
+  const Element = isQuarterTurn(photo) ? QuarterTurnedFullscreen : Fullscreen
+  return <Element style={{ ...style, ...rotateStyle(photo) }} />
+}
+
 const PrevNav = styled.div`
   position: absolute;
   width: 25%;
@@ -231,19 +253,16 @@ export const Photo = ({
     <PhotoEl>
       <Dim>
         {!loaded && photo?.preview !== undefined && (
-          <Fullscreen
+          <RotatedFullscreen
+            photo={photo}
             style={{
               backgroundImage: `url(${photo.preview})`,
               filter: "blur(20px)",
             }}
           />
         )}
-        {photoSrc && loaded && (
-          <Fullscreen
-            style={{
-              backgroundImage: photoSrc ? `url(${photoSrc})` : undefined,
-            }}
-          />
+        {photo !== undefined && photoSrc && loaded && (
+          <RotatedFullscreen photo={photo} style={{ backgroundImage: `url(${photoSrc})` }} />
         )}
         {video?.url && (
           <Fullscreen>

@@ -11,6 +11,7 @@
     "prepare": "husky && check-node-version --package"
   },
   "dependencies": {
+    "@bifravst/from-env": "4.0.1",
     "date-fns": "4.4.0",
     "mapbox-gl": "3.36.0",
     "preact": "11.2.0",
@@ -20,11 +21,9 @@
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "3.1181.0",
-    "@nordicsemiconductor/asset-tracker-cloud-code-style": "13.1.16",
-    "@nordicsemiconductor/eslint-config-asset-tracker-cloud-typescript": "17.0.0",
-    "@nordicsemiconductor/from-env": "3.0.1",
     "@preact/preset-vite": "2.10.6",
     "@testing-library/preact": "3.2.6",
+    "@types/node": "26.6.11",
     "bottleneck": "2.19.5",
     "chai": "6.3.0",
     "check-node-version": "4.2.1",

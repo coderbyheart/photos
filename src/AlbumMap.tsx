@@ -76,6 +76,7 @@ const MAP_HEIGHT_KEY = "map-height"
 
 export const AlbumMap = ({ album }: { album: Album }) => {
   const [mediaWithLocation, setMediaWithLocation] = useState<MediaWithLocation[]>([])
+  const [loaded, setLoaded] = useState(false)
   const [savedHeight] = useState<number | null>(() => {
     const v = localStorage.getItem(MAP_HEIGHT_KEY)
     return v !== null ? parseInt(v, 10) : null
@@ -83,6 +84,8 @@ export const AlbumMap = ({ album }: { album: Album }) => {
 
   useEffect(() => {
     let isMounted = true
+    setLoaded(false)
+    setMediaWithLocation([])
     Promise.all(
       album.photos.map((id) =>
         fetch(`/data/photos/${id}.json`)
@@ -99,7 +102,8 @@ export const AlbumMap = ({ album }: { album: Album }) => {
         if (!isMounted) return
         if (mediaWithLocation.length > 0)
           console.debug(`Album has`, mediaWithLocation.length, "entries with geo location")
-        if (mediaWithLocation.length > 0) setMediaWithLocation(mediaWithLocation)
+        setMediaWithLocation(mediaWithLocation)
+        setLoaded(true)
       })
 
     return () => {
@@ -107,10 +111,14 @@ export const AlbumMap = ({ album }: { album: Album }) => {
     }
   }, [album])
 
-  if (mediaWithLocation.length === 0) {
+  if (!loaded) {
+    // Reserve the space of the map while loading to avoid layout shifts
     if (savedHeight !== null) return <AlbumContainer style={{ height: savedHeight }} />
     return null
   }
+
+  // Do not show the map if no photo in the album has a location
+  if (mediaWithLocation.length === 0) return null
 
   return (
     <Map

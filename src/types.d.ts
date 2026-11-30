@@ -29,6 +29,8 @@ type Media = {
     name: string
     url?: string
   }
+  /** The albums this photo is part of */
+  albums?: Array<{ id: string; title: string }>
 }
 
 type Photo = Media & {

@@ -36,9 +36,10 @@ const main = async () => {
     recursive: true,
   })
 
-  return Promise.all([
-    // Albums
-    fs.readdir(path.join(process.cwd(), "data", "albums")).then(async (files) => {
+  // Albums
+  const albumsByPhoto = fs
+    .readdir(path.join(process.cwd(), "data", "albums"))
+    .then(async (files) => {
       const albums = await Promise.all(
         files
           .filter((s) => s.endsWith(".md"))
@@ -62,9 +63,22 @@ const main = async () => {
           }
         }, {}),
       )
-    }),
+
+      // Index which albums each photo is part of
+      return albums.reduce((albumsByPhoto, { slug, doc }) => {
+        for (const photo of (doc.photos ?? []).map(String)) {
+          if (albumsByPhoto[photo] === undefined) albumsByPhoto[photo] = []
+          albumsByPhoto[photo].push({ id: slug, title: doc.title })
+        }
+        return albumsByPhoto
+      }, {})
+    })
+
+  return Promise.all([
+    albumsByPhoto,
     // Photos
     fs.readdir(path.join(process.cwd(), "data", "photos")).then(async (files) => {
+      const photoAlbums = await albumsByPhoto
       const photos = files.filter((s) => s.endsWith(".md"))
       await writeFile(path.join(process.cwd(), "public", "data", `stats.json`), {
         photos: photos.length,
@@ -86,13 +100,14 @@ const main = async () => {
                 tags[tag].push(slug)
               }
             })
-          const sourceModified = (await fs.stat(source)).mtime
-          let targetModified = -1
+          // Only write if changed (albums may change without the photo changing)
+          const data = JSON.stringify({ ...doc, albums: photoAlbums[slug] })
+          let existing = undefined
           try {
-            targetModified = (await fs.stat(target)).mtime
+            existing = await fs.readFile(target, "utf-8")
           } catch {}
-          if (targetModified < sourceModified) {
-            await writeFile(target, doc)
+          if (existing !== data) {
+            await fs.writeFile(target, data, "utf-8")
           }
           return { slug, doc }
         }),

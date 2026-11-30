@@ -265,6 +265,7 @@ export const Photo = ({
       <Info>
         <h1>{media.title}</h1>
         <TakenAt takenAt={media.takenAt} />
+        <PhotoAlbums albums={media.albums} />
         {media.tags &&
           media.tags.map((tag, k) => (
             <Fragment key={k}>
@@ -308,6 +309,21 @@ const TakenAt = ({ takenAt }: { takenAt?: string }) => {
     <p>
       {format(date, "d.")} <a href={monthURL(year, month)}>{format(date, "LLLL")}</a>{" "}
       <a href={yearURL(year)}>{year}</a>
+    </p>
+  )
+}
+
+const PhotoAlbums = ({ albums }: { albums?: Media["albums"] }) => {
+  if (albums === undefined || albums.length === 0) return null
+  return (
+    <p>
+      {albums.length === 1 ? "Album" : "Albums"}:{" "}
+      {albums.map(({ id, title }, k) => (
+        <Fragment key={id}>
+          {k > 0 && ", "}
+          <a href={`/album/${encodeURIComponent(id)}`}>{title}</a>
+        </Fragment>
+      ))}
     </p>
   )
 }

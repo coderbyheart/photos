@@ -7,8 +7,10 @@ import { Navigation } from "./Navigation"
 import { Photos } from "./Photos"
 import { PhotosByMonth } from "./PhotosByMonth"
 import { PhotosByTag } from "./PhotosByTag"
+import { PhotosByYear } from "./PhotosByYear"
 import "./reset.css"
 import { Tags } from "./Tags"
+import { Timeline } from "./Timeline"
 import { ScrollingProvider } from "./useScroll"
 
 const theme = {
@@ -81,6 +83,18 @@ const MonthAlbumPage = ({
     <PhotosByMonth year={year} month={month} photoId={photoId} />
   </Fragment>
 )
+const YearAlbumPage = ({ year, photoId }: { year: string; photoId?: string }) => (
+  <Fragment>
+    <Navigation />
+    <PhotosByYear year={year} photoId={photoId} />
+  </Fragment>
+)
+const TimelinePage = () => (
+  <Fragment>
+    <Navigation />
+    <Timeline />
+  </Fragment>
+)
 const PhotoPage = ({ albumId, photoId }: { albumId: string; photoId: string }) => (
   <Album albumId={albumId} photoId={photoId} />
 )
@@ -110,6 +124,9 @@ export const App = () => {
             <Route path="/photos" component={PhotosPage} />
             <Route path="/photo/:photoId" component={SinglePhotoPage} />
             <Route path="/album/:albumId" component={AlbumPage} />
+            <Route path="/takenAt" component={TimelinePage} />
+            <Route path="/takenAt/:year" component={YearAlbumPage} />
+            <Route path="/takenAt/:year/photo/:photoId" component={YearAlbumPage} />
             <Route path="/takenAt/:year/:month" component={MonthAlbumPage} />
             <Route path="/takenAt/:year/:month/:photoId" component={MonthAlbumPage} />
             <Route path="/album/:albumId/photo/:photoId" component={PhotoPage} />

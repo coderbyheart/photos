@@ -78,7 +78,26 @@ export const AlbumGallery = () => {
   )
 }
 
-const AlbumThumbnail = ({ album, id }: { album: Album; id: string }) => {
+const AlbumThumbnail = ({ album }: { album: Album; id: string }) => (
+  <CoverThumbnail
+    coverId={album.cover ?? album.photos[0]}
+    href={`/album/${encodeURIComponent(album.id)}`}
+    title={album.title}
+    subtitle={`${album.photos.length} photos · ${format(new Date(album.createdAt), "d. LLLL yyyy")}`}
+  />
+)
+
+export const CoverThumbnail = ({
+  coverId,
+  href,
+  title,
+  subtitle,
+}: {
+  coverId?: string
+  href: string
+  title: string
+  subtitle?: string
+}) => {
   const el = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
   const [cover, setCover] = useState<Photo | undefined>(undefined)
@@ -100,17 +119,16 @@ const AlbumThumbnail = ({ album, id }: { album: Album; id: string }) => {
 
   useEffect(() => {
     if (!visible) return
-    const cover = album.cover ?? album.photos[0]
-    if (cover === undefined) return
-    fetch(`/data/photos/${cover}.json`)
+    if (coverId === undefined) return
+    fetch(`/data/photos/${coverId}.json`)
       .then((res) => res.json())
       .then((p) => {
         setCover(p)
       })
       .catch(() => {
-        console.error(`Failed to load photo data: ${cover}`)
+        console.error(`Failed to load photo data: ${coverId}`)
       })
-  }, [visible])
+  }, [visible, coverId])
 
   return (
     <AlbumThumb
@@ -128,16 +146,13 @@ const AlbumThumbnail = ({ album, id }: { album: Album; id: string }) => {
             : undefined,
       }}
       onClick={() => {
-        route(`/album/${encodeURIComponent(album.id)}`)
+        route(href)
       }}
     >
-      <StyledLink href={`/album/${encodeURIComponent(album.id)}`}>
+      <StyledLink href={href}>
         <Info>
-          <h2>{album.title}</h2>
-          <p>
-            {album.photos.length} photos &middot;{" "}
-            {format(new Date(album.createdAt), "d. LLLL yyyy")}
-          </p>
+          <h2>{title}</h2>
+          {subtitle !== undefined && <p>{subtitle}</p>}
         </Info>
       </StyledLink>
     </AlbumThumb>

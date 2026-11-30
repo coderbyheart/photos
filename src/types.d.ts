@@ -55,3 +55,16 @@ interface ImportMeta {
     PUBLIC_MAPBOX_TOKEN: string
   }
 }
+
+type TimelineMonth = {
+  month: string // e.g. `01`
+  count: number
+  cover: string
+}
+
+type TimelineYear = {
+  year: string // e.g. `2024`
+  count: number
+  cover: string
+  months: TimelineMonth[]
+}

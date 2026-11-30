@@ -137,6 +137,40 @@ const main = async () => {
           ),
         ),
       )
+      // Group by year
+      const photoYears = Object.entries(photoMonths).reduce((photosByYear, [month, slugs]) => {
+        const year = month.substr(0, 4)
+        if (photosByYear[year] === undefined) {
+          photosByYear[year] = []
+        }
+        photosByYear[year].push(...slugs)
+        return photosByYear
+      }, {})
+      await Promise.all(
+        Object.entries(photoYears).map(([year, slugs]) =>
+          writeFile(
+            path.join(process.cwd(), "public", "data", `photos-byYear-${year}.json`),
+            slugs,
+          ),
+        ),
+      )
+      // Write timeline index (years and months, newest first)
+      const timeline = Object.entries(photoYears)
+        .sort(([a], [b]) => b.localeCompare(a))
+        .map(([year, slugs]) => ({
+          year,
+          count: slugs.length,
+          cover: slugs[0],
+          months: Object.entries(photoMonths)
+            .filter(([month]) => month.startsWith(`${year}-`))
+            .sort(([a], [b]) => b.localeCompare(a))
+            .map(([month, slugs]) => ({
+              month: month.substr(5, 2),
+              count: slugs.length,
+              cover: slugs[0],
+            })),
+        }))
+      await writeFile(path.join(process.cwd(), "public", "data", `photos-timeline.json`), timeline)
       // Write tags
       await writeFile(path.join(process.cwd(), "public", "data", `photos-tags.json`), tags)
     }),

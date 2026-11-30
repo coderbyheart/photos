@@ -1,3 +1,4 @@
+import { format } from "date-fns"
 import { Fragment } from "preact"
 import { useEffect, useLayoutEffect, useState } from "preact/hooks"
 import styled from "styled-components"
@@ -10,6 +11,7 @@ import { Download as DownloadIcon } from "./icons/Download"
 import { MapPin as MapIcon } from "./icons/MapPin"
 import { X as CloseIcon } from "./icons/X"
 import { sized } from "./resized"
+import { monthURL, yearURL } from "./timeline"
 
 export const Dim = styled.div`
   display: flex;
@@ -262,6 +264,7 @@ export const Photo = ({
       </Dim>
       <Info>
         <h1>{media.title}</h1>
+        <TakenAt takenAt={media.takenAt} />
         {media.tags &&
           media.tags.map((tag, k) => (
             <Fragment key={k}>
@@ -291,6 +294,21 @@ export const Photo = ({
         <License media={media} />
       </Info>
     </PhotoEl>
+  )
+}
+
+const TakenAt = ({ takenAt }: { takenAt?: string }) => {
+  if (takenAt === undefined) return null
+  // Photos are grouped by the (UTC) date in takenAt, so use the same date here
+  const [year, month, day] = takenAt.slice(0, 10).split("-")
+  if (year === undefined || month === undefined || day === undefined) return null
+  const date = new Date(`${year}-${month}-${day}T12:00:00`)
+  if (isNaN(date.getTime())) return null
+  return (
+    <p>
+      {format(date, "d.")} <a href={monthURL(year, month)}>{format(date, "LLLL")}</a>{" "}
+      <a href={yearURL(year)}>{year}</a>
+    </p>
   )
 }
 

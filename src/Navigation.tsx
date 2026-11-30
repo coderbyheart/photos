@@ -52,6 +52,7 @@ export const Navigation = () => (
       <nav>
         <a href="/">Albums</a>
         <a href="/photos">All photos</a>
+        <a href="/takenAt">Timeline</a>
         <a href="/tags">Tags</a>
       </nav>
     </section>

@@ -1,5 +1,6 @@
 import { promises as fs } from "fs"
 import * as path from "path"
+import externalLinks from "rehype-external-links"
 import format from "rehype-format"
 import html from "rehype-stringify"
 import { remark } from "remark"
@@ -12,6 +13,10 @@ const toHTML = remark()
   .use(frontmatter, ["yaml"])
   .use(extract, { yaml: yaml.parse })
   .use(remark2rehype)
+  .use(externalLinks, {
+    target: "_blank",
+    rel: ["noopener", "noreferrer"],
+  })
   .use(format)
   .use(html)
 

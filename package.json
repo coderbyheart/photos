@@ -20,7 +20,7 @@
     "styled-components": "6.7.0"
   },
   "devDependencies": {
-    "@aws-sdk/client-s3": "3.1190.0",
+    "@aws-sdk/client-s3": "3.1196.0",
     "@preact/preset-vite": "2.10.6",
     "@testing-library/preact": "3.2.6",
     "@types/node": "26.6.12",

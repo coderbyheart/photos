@@ -38,7 +38,7 @@
     "remark-extract-frontmatter": "3.2.0",
     "remark-html": "16.0.1",
     "remark-rehype": "11.1.2",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vite": "8.4.4"
   },
   "lint-staged": {
